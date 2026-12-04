@@ -42,61 +42,73 @@ const PROJECTS = [
       youtube: "https://youtube.com/shorts/SuwVHZ5W1VQ",
     },
     fallbackLink: "https://youtube.com/shorts/SuwVHZ5W1VQ",
-    showPlayBadge: false,
+    showPlayBadge: true,
   },
 
   {
     id: "fruit-game",
-    title: "Fruit Game",
+    title: "Fruit Cutter Game",
     status: "Currently in 14 days testing",
     description: "One or two sentences about the app.",
     features: ["Built with Kotlin & Jetpack Compose", "Another point"],
     mediaHeight: 400, // screenshot box height in px (default 580); wide screenshots look best shorter
     links: { playStore: null, youtube: null },
     fallbackLink: "https://github.com/androidwithabhishek",
+    showPlayBadge: true,
+  },
+
+
+
+
+
+  {
+    id: "image-search-app",
+    title: "Imagelary",
+    status: "Available on GitHub",
+    description:
+      "An Android image search app. The full source code is available on GitHub.",
+    features: [
+      "Search and browse images",
+      "Load image search results",
+      "View images in detail with pinch-to-zoom functionality",
+      "Download images in different available resolutions and qualities",
+      "Like and save your favorite images for quick access later",
+    ],
+    links: {
+      playStore: null,
+      github: "https://github.com/androidwithabhishek/Image-Search-App",
+      youtube: null,
+    },
+    fallbackLink: "https://github.com/androidwithabhishek/Image-Search-App",
     showPlayBadge: false,
   },
 
   {
-    id: "image-search-app",
-    title: "Image Search App",
+    id: "weather-app",
+    title: "Weather App",
     status: "Available on GitHub",
     description:
-      "An Android image search app. The full source code is available on GitHub.",
+      "An offline-first Android weather app built with Kotlin and Jetpack Compose, featuring real-time weather updates and cloud-synced user profiles.",
     features: [
-      "Search and browse images",
-      "Load image search results",
-      "View images in detail with pinch-to-zoom functionality",
-      "Download images in different available resolutions and qualities",
-      "Like and save your favorite images for quick access later",
+      "Search cities with live autocomplete suggestions",
+      "View real-time weather conditions and hourly forecasts",
+      "Check Air Quality Index (AQI) for searched cities",
+      "Explore interactive temperature forecast charts",
+      "Access previously searched weather data offline",
+      "Save favorite cities for quick access",
+      "Sign up and log in using email or Google Sign-In",
+      "Manage user profiles with cloud-synced profile pictures",
     ],
     links: {
       playStore: null,
-      github: "https://github.com/androidwithabhishek/Image-Search-App",
-      youtube: null,
+      github: "https://github.com/androidwithabhishek/Weather-App",
+      youtube: "https://youtube.com/shorts/vE7cZl4yLxQ",
     },
-    fallbackLink: "https://github.com/androidwithabhishek/Image-Search-App",
+    fallbackLink: "https://github.com/androidwithabhishek/Weather-App",
     showPlayBadge: false,
   },
-  {
-    id: "image-search-app",
-    title: "Image Search App",
-    status: "Available on GitHub",
-    description:
-      "An Android image search app. The full source code is available on GitHub.",
-    features: [
-      "Search and browse images",
-      "Load image search results",
-      "View images in detail with pinch-to-zoom functionality",
-      "Download images in different available resolutions and qualities",
-      "Like and save your favorite images for quick access later",
-    ],
-    links: {
-      playStore: null,
-      github: "https://github.com/androidwithabhishek/Image-Search-App",
-      youtube: null,
-    },
-    fallbackLink: "https://github.com/androidwithabhishek/Image-Search-App",
-    showPlayBadge: false,
-  },
+
+  
+
+  
 ];

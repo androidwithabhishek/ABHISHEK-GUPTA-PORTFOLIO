@@ -12,4 +12,15 @@ document.addEventListener('DOMContentLoaded', () => {
   Nav.init();
   ThemeToggle.init();
   TypingEffect.init();
+
+  // Ensure all external links open in a new tab
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a');
+    if (!a) return;
+    const href = a.getAttribute('href');
+    if (href && !href.startsWith('#')) {
+      a.target = '_blank';
+      if (!a.rel) a.rel = 'noopener';
+    }
+  });
 });

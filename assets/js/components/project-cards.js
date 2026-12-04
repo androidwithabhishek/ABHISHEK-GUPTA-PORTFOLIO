@@ -84,7 +84,7 @@ class ProjectCards {
     } else {
       // No image — show fallback link
       const linkHTML = project.fallbackLink
-        ? `<a href="${project.fallbackLink}" target="_blank">🔗 View on web →</a>`
+        ? `<a href="${project.fallbackLink}" target="_blank" rel="noopener">🔗 View on web →</a>`
         : `<span>Screenshots coming soon</span>`;
       mediaHTML = `
                 <a class="project-card__media" href="${primaryLink}" target="_blank" rel="noopener">
