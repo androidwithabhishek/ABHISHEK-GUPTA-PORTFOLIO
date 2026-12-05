@@ -77,7 +77,7 @@ const PROJECTS = [
     links: {
       playStore: null,
       github: "https://github.com/androidwithabhishek/Image-Search-App",
-      youtube: null,
+      youtube: "https://www.youtube.com/shorts/uH1OSe9AuCA",
     },
     fallbackLink: "https://github.com/androidwithabhishek/Image-Search-App",
     showPlayBadge: false,

@@ -41,21 +41,14 @@ class Carousel {
           });
 
         const playBtn = slide.querySelector(".video-play-overlay");
-        if (playBtn) {
-          const syncPlayState = () => {
-            slide.classList.toggle(
-              "is-playing",
-              !video.paused && !video.ended,
-            );
-          };
-          playBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            video.play().catch(() => {});
-          });
-          video.addEventListener("play", syncPlayState);
-          video.addEventListener("pause", syncPlayState);
-          video.addEventListener("ended", syncPlayState);
+        if (typeof VideoManager !== "undefined") {
+          VideoManager.register({ slide, card, video, playBtn });
         }
+      }
+
+      const ytFrame = slide.querySelector("iframe.screenshots-youtube");
+      if (ytFrame && typeof VideoManager !== "undefined") {
+        VideoManager.register({ slide, card, iframe: ytFrame });
       }
     });
     if (
@@ -79,19 +72,9 @@ class Carousel {
         if (isActive) dot.setAttribute("aria-current", "true");
         else dot.removeAttribute("aria-current");
       });
-      slides.forEach((slide, slideIndex) => {
-        if (slideIndex !== activeIndex) {
-          const video = slide.querySelector("video");
-          if (video && !video.paused) video.pause();
-          const ytFrame = slide.querySelector("iframe.screenshots-youtube");
-          if (ytFrame && ytFrame.contentWindow) {
-            ytFrame.contentWindow.postMessage(
-              '{"event":"command","func":"pauseVideo","args":""}',
-              "*",
-            );
-          }
-        }
-      });
+      if (typeof VideoManager !== "undefined") {
+        VideoManager.handleSlideChange(card, slides[activeIndex]);
+      }
     };
 
     previous.addEventListener("click", () => showSlide(activeIndex - 1));

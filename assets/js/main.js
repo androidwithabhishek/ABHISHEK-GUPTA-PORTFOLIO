@@ -3,7 +3,9 @@
  */
 document.addEventListener('DOMContentLoaded', () => {
   // Content (from the files in /data)
+  if (typeof VideoManager !== 'undefined') VideoManager.init();
   ProjectCards.render('projectsContainer');
+  if (typeof VideoManager !== 'undefined') VideoManager.registerContainer(document);
   Sections.renderEducation('educationContainer');
   Sections.renderContact('contactContainer');
   Sections.renderResume('resumePreview');

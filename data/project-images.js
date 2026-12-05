@@ -19,13 +19,7 @@ const PROJECT_IMAGES_BASE = "assets/images/projects";
 const PROJECT_IMAGES = {
   "dev-control": ["dv1.jpeg", "dv2.jpeg", "dv3.jpeg"],
 
-  "click-buddy": [
-    "cb1.jpeg",
-    "cb2.jpeg",
-    "cb3.jpeg",
-    "cb4.jpeg",
-    "https://youtube.com/shorts/SuwVHZ5W1VQ",
-  ],
+  "click-buddy": ["cb1.jpeg", "cb2.jpeg", "cb3.jpeg", "cb4.jpeg"],
 
   "fruit-game": ["fg1.jpeg", "fg2.jpeg"],
 
