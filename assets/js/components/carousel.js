@@ -9,7 +9,7 @@ class Carousel {
     if (!carousel) return;
 
     const track = carousel.querySelector(".screenshots-track");
-    const slides = [...track.querySelectorAll("img")];
+    const slides = [...track.children];
     const previous = carousel.querySelector(
       '[data-carousel-action="previous"]',
     );
@@ -19,12 +19,44 @@ class Carousel {
       if (image.naturalWidth > image.naturalHeight)
         image.classList.add("is-landscape");
     };
-    slides.forEach((image) => {
-      if (image.complete) markOrientation(image);
-      else
-        image.addEventListener("load", () => markOrientation(image), {
-          once: true,
-        });
+    slides.forEach((slide) => {
+      if (slide.tagName === "IMG") {
+        if (slide.complete) markOrientation(slide);
+        else
+          slide.addEventListener("load", () => markOrientation(slide), {
+            once: true,
+          });
+      }
+
+      const video = slide.querySelector("video");
+      if (video) {
+        const markVideoOrientation = () => {
+          if (video.videoWidth > video.videoHeight)
+            slide.classList.add("is-landscape");
+        };
+        if (video.readyState >= 1) markVideoOrientation();
+        else
+          video.addEventListener("loadedmetadata", markVideoOrientation, {
+            once: true,
+          });
+
+        const playBtn = slide.querySelector(".video-play-overlay");
+        if (playBtn) {
+          const syncPlayState = () => {
+            slide.classList.toggle(
+              "is-playing",
+              !video.paused && !video.ended,
+            );
+          };
+          playBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            video.play().catch(() => {});
+          });
+          video.addEventListener("play", syncPlayState);
+          video.addEventListener("pause", syncPlayState);
+          video.addEventListener("ended", syncPlayState);
+        }
+      }
     });
     if (
       slides.length < 2 ||
@@ -47,6 +79,12 @@ class Carousel {
         if (isActive) dot.setAttribute("aria-current", "true");
         else dot.removeAttribute("aria-current");
       });
+      slides.forEach((slide, slideIndex) => {
+        if (slideIndex !== activeIndex) {
+          const video = slide.querySelector("video");
+          if (video && !video.paused) video.pause();
+        }
+      });
     };
 
     previous.addEventListener("click", () => showSlide(activeIndex - 1));
@@ -57,8 +95,9 @@ class Carousel {
 
     // ---- Swipe / drag support (touch + mouse + pen) ----
     const viewport = carousel.querySelector(".screenshots-viewport");
-    slides.forEach((img) => {
-      img.draggable = false;
+    slides.forEach((slide) => {
+      const img = slide.tagName === "IMG" ? slide : slide.querySelector("img");
+      if (img) img.draggable = false;
     });
 
     let startX = 0,
@@ -76,6 +115,9 @@ class Carousel {
 
     viewport.addEventListener("pointerdown", (e) => {
       if (e.pointerType === "mouse" && e.button !== 0) return;
+      const video = e.target.closest("video");
+      if (video && e.clientY >= video.getBoundingClientRect().bottom - 56) return;
+      if (e.target.closest(".video-play-overlay")) return;
       isDragging = true;
       isHorizontal = false;
       activePointer = e.pointerId;

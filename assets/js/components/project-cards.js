@@ -42,31 +42,38 @@ class ProjectCards {
       ]
         .filter(Boolean)
         .join("; ");
-      const imgs = images
-        .map(
-          (src, index) =>
-            `<img src="${src}" alt="${project.title} screenshot ${index + 1} of ${images.length}" loading="lazy">`,
-        )
+      const slidesHTML = images
+        .map((src, index) => {
+          if (ProjectCards.isVideoPath(src)) {
+            return `<div class="screenshots-video-slide">
+                <video class="screenshots-video" src="${src}" controls playsinline preload="metadata" aria-label="${project.title} screen recording"></video>
+                <button class="video-play-overlay" type="button" aria-label="Play ${project.title} screen recording">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="8,5 19,12 8,19" /></svg>
+                </button>
+              </div>`;
+          }
+          return `<img src="${src}" alt="${project.title} screenshot ${index + 1} of ${images.length}" loading="lazy">`;
+        })
         .join("");
       const hasMultipleScreenshots = images.length > 1;
       const carouselControls = hasMultipleScreenshots
         ? `
-                <button class="carousel-control carousel-control--previous" type="button" data-carousel-action="previous" aria-label="Previous screenshot" hidden>
+                <button class="carousel-control carousel-control--previous" type="button" data-carousel-action="previous" aria-label="Previous slide" hidden>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7" /></svg>
                 </button>
-                <button class="carousel-control carousel-control--next" type="button" data-carousel-action="next" aria-label="Next screenshot">
+                <button class="carousel-control carousel-control--next" type="button" data-carousel-action="next" aria-label="Next slide">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7" /></svg>
                 </button>`
         : "";
       const carouselIndicators = hasMultipleScreenshots
         ? `
                 <div class="carousel-indicators" aria-label="Screenshot navigation">
-                    ${images.map((_, index) => `<button class="carousel-dot${index === 0 ? " is-active" : ""}" type="button" data-carousel-index="${index}" aria-label="Show screenshot ${index + 1}"${index === 0 ? ' aria-current="true"' : ""}></button>`).join("")}
+                    ${images.map((src, index) => `<button class="carousel-dot${index === 0 ? " is-active" : ""}" type="button" data-carousel-index="${index}" aria-label="Show ${ProjectCards.isVideoPath(src) ? "video" : `screenshot ${index + 1}`}"${index === 0 ? ' aria-current="true"' : ""}></button>`).join("")}
                 </div>`
         : "";
       mediaHTML = `
                 <div class="project-card__media project-card__media--carousel" data-carousel${mediaVars ? ` style="${mediaVars}"` : ""}>
-                    <div class="screenshots-viewport"><div class="screenshots-track">${imgs}</div></div>
+                    <div class="screenshots-viewport"><div class="screenshots-track">${slidesHTML}</div></div>
                     ${carouselControls}
                     ${carouselIndicators}
                     ${project.showPlayBadge ? ProjectCards.playBadgeHTML() : ""}
@@ -140,19 +147,24 @@ class ProjectCards {
     return card;
   }
 
+  static isVideoPath(src) {
+    return /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(src);
+  }
+
   /**
-   * Full image paths of a project, taken from data/project-images.js.
+   * Full media paths of a project, taken from data/project-images.js.
    * Files are looked up in <PROJECT_IMAGES_BASE>/<project id>/ — unless an entry
-   * is already a full URL or an absolute path (starts with "http" or "/").
+   * is already a full URL, an absolute path, or starts with "assets/".
    */
   static imagePaths(project) {
     const files =
       (typeof PROJECT_IMAGES !== "undefined" && PROJECT_IMAGES[project.id]) || [];
-    return files.map((file) =>
-      /^(https?:)?\//.test(file)
+    return files.map((file) => {
+      const path = /^(https?:)?\/|^assets\//.test(file)
         ? file
-        : `${PROJECT_IMAGES_BASE}/${project.id}/${file}`,
-    );
+        : `${PROJECT_IMAGES_BASE}/${project.id}/${file}`;
+      return path.replace(/ /g, "%20");
+    });
   }
 
   static playBadgeHTML() {
