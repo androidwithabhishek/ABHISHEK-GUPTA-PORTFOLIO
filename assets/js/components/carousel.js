@@ -83,6 +83,13 @@ class Carousel {
         if (slideIndex !== activeIndex) {
           const video = slide.querySelector("video");
           if (video && !video.paused) video.pause();
+          const ytFrame = slide.querySelector("iframe.screenshots-youtube");
+          if (ytFrame && ytFrame.contentWindow) {
+            ytFrame.contentWindow.postMessage(
+              '{"event":"command","func":"pauseVideo","args":""}',
+              "*",
+            );
+          }
         }
       });
     };
@@ -117,7 +124,7 @@ class Carousel {
       if (e.pointerType === "mouse" && e.button !== 0) return;
       const video = e.target.closest("video");
       if (video && e.clientY >= video.getBoundingClientRect().bottom - 56) return;
-      if (e.target.closest(".video-play-overlay")) return;
+      if (e.target.closest(".video-play-overlay, iframe")) return;
       isDragging = true;
       isHorizontal = false;
       activePointer = e.pointerId;

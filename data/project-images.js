@@ -18,8 +18,17 @@ const PROJECT_IMAGES_BASE = "assets/images/projects";
 
 const PROJECT_IMAGES = {
   "dev-control": ["dv1.jpeg", "dv2.jpeg", "dv3.jpeg"],
-  "click-buddy": ["cb1.jpeg", "cb2.jpeg", "cb3.jpeg", "cb4.jpeg"],
+
+  "click-buddy": [
+    "cb1.jpeg",
+    "cb2.jpeg",
+    "cb3.jpeg",
+    "cb4.jpeg",
+    "https://youtube.com/shorts/SuwVHZ5W1VQ",
+  ],
+
   "fruit-game": ["fg1.jpeg", "fg2.jpeg"],
+
   "image-search-app": [
     "im1.png",
     "im2.png",
@@ -32,6 +41,7 @@ const PROJECT_IMAGES = {
     "assets/videos/image_app_screen_recoding/ABHISHEK GUPTA IAMGE APP .mp4",
   ],
   "game-search-app": ["fir.jpg", "sec.jpg", "thir.jpg", "four.jpg", "fiv.jpg"],
+
   "weather-app": [
     "wa1.png",
     "waex3.png",

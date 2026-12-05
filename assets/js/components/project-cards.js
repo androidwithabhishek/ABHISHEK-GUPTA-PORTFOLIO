@@ -44,6 +44,19 @@ class ProjectCards {
         .join("; ");
       const slidesHTML = images
         .map((src, index) => {
+          const yt = ProjectCards.youtubeEmbedInfo(src);
+          if (yt) {
+            return `<div class="screenshots-video-slide${yt.isShort ? "" : " is-landscape"}">
+                <iframe
+                  class="screenshots-youtube${yt.isShort ? " screenshots-youtube--short" : ""}"
+                  src="${yt.embedUrl}"
+                  title="${project.title} demo video"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen></iframe>
+              </div>`;
+          }
           if (ProjectCards.isVideoPath(src)) {
             return `<div class="screenshots-video-slide">
                 <video class="screenshots-video" src="${src}" controls playsinline preload="metadata" aria-label="${project.title} screen recording"></video>
@@ -68,7 +81,7 @@ class ProjectCards {
       const carouselIndicators = hasMultipleScreenshots
         ? `
                 <div class="carousel-indicators" aria-label="Screenshot navigation">
-                    ${images.map((src, index) => `<button class="carousel-dot${index === 0 ? " is-active" : ""}" type="button" data-carousel-index="${index}" aria-label="Show ${ProjectCards.isVideoPath(src) ? "video" : `screenshot ${index + 1}`}"${index === 0 ? ' aria-current="true"' : ""}></button>`).join("")}
+                    ${images.map((src, index) => `<button class="carousel-dot${index === 0 ? " is-active" : ""}" type="button" data-carousel-index="${index}" aria-label="Show ${ProjectCards.isVideoMedia(src) ? "video" : `screenshot ${index + 1}`}"${index === 0 ? ' aria-current="true"' : ""}></button>`).join("")}
                 </div>`
         : "";
       mediaHTML = `
@@ -149,6 +162,51 @@ class ProjectCards {
 
   static isVideoPath(src) {
     return /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(src);
+  }
+
+  /** Extracts video ID and Shorts flag from YouTube URLs for carousel embedding. */
+  static youtubeEmbedInfo(src) {
+    if (!/^https?:\/\//i.test(src)) return null;
+    try {
+      const url = new URL(src);
+      const host = url.hostname.replace(/^www\./, "").toLowerCase();
+      let id = null;
+      let isShort = false;
+
+      if (host === "youtu.be") {
+        id = url.pathname.split("/").filter(Boolean)[0] || null;
+      } else if (
+        host === "youtube.com" ||
+        host === "m.youtube.com" ||
+        host === "youtube-nocookie.com"
+      ) {
+        const parts = url.pathname.split("/").filter(Boolean);
+        if (parts[0] === "shorts" && parts[1]) {
+          id = parts[1];
+          isShort = true;
+        } else if (parts[0] === "embed" && parts[1]) {
+          id = parts[1];
+        } else {
+          id = url.searchParams.get("v");
+        }
+      }
+
+      if (!id || !/^[A-Za-z0-9_-]{6,}$/.test(id)) return null;
+      return {
+        id,
+        isShort,
+        embedUrl: `https://www.youtube.com/embed/${id}?rel=0&playsinline=1&enablejsapi=1`,
+      };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  static isVideoMedia(src) {
+    return (
+      ProjectCards.isVideoPath(src) ||
+      Boolean(ProjectCards.youtubeEmbedInfo(src))
+    );
   }
 
   /**
