@@ -26,7 +26,11 @@ const PROJECT_IMAGES = {
     "assets/videos/click_buddy_app_screen_recording/ABHISHEK GUPTA CLICK BUDDY APP.mp4",
   ],
 
-  "fruit-game": ["fg1.jpeg", "fg2.jpeg"],
+  "fruit-game": [
+    "fg1.jpeg",
+    "fg2.jpeg",
+    "assets/videos/fruit_cutter_game_screen_recoding/ABHISHEK GUPTA FRUIT GAME APP.mp4",
+  ],
 
   "image-search-app": [
     "im1.png",
