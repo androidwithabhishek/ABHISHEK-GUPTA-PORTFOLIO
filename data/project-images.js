@@ -19,7 +19,12 @@ const PROJECT_IMAGES_BASE = "assets/images/projects";
 const PROJECT_IMAGES = {
   "dev-control": ["dv1.jpeg", "dv2.jpeg", "dv3.jpeg"],
 
-  "click-buddy": ["cb1.jpeg", "cb2.jpeg", "cb3.jpeg", "cb4.jpeg"],
+  "click-buddy": [
+    "cb1.jpeg",
+    "cb2.jpeg",
+    "cb3.jpeg",
+    "assets/videos/click_buddy_app_screen_recording/ABHISHEK GUPTA CLICK BUDDY APP.mp4",
+  ],
 
   "fruit-game": ["fg1.jpeg", "fg2.jpeg"],
 
