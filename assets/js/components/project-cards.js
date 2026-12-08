@@ -57,46 +57,9 @@ class ProjectCards {
                   allowfullscreen></iframe>
               </div>`;
           }
-          const videoClips = Array.isArray(src)
-            ? src
-            : ProjectCards.isVideoPath(src)
-              ? [src]
-              : null;
-          if (videoClips) {
-            const isPlaylist = videoClips.length > 1;
-            const videosHTML = videoClips
-              .map(
-                (clipSrc, clipIndex) =>
-                  `<video class="screenshots-video" src="${clipSrc}"${isPlaylist ? "" : " controls"} playsinline preload="${clipIndex === 0 ? "metadata" : "none"}" aria-label="${project.title} screen recording${isPlaylist ? ` part ${clipIndex + 1}` : ""}"${clipIndex > 0 ? " hidden" : ""}></video>`,
-              )
-              .join("");
-            if (isPlaylist) {
-              return `<div class="screenshots-video-slide screenshots-video-slide--playlist">
-                  <div class="screenshots-video-stage">
-                    ${videosHTML}
-                    <button class="video-play-overlay" type="button" aria-label="Play ${project.title} screen recording">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="8,5 19,12 8,19" /></svg>
-                    </button>
-                    <div class="unified-video-controls" aria-label="Video player controls">
-                      <button class="uvc-btn uvc-play" type="button" aria-label="Play">
-                        <svg class="uvc-icon-play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,4 20,12 6,20" /></svg>
-                        <svg class="uvc-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" /><rect x="14" y="4" width="4" height="16" /></svg>
-                      </button>
-                      <span class="uvc-time">0:00 / 0:00</span>
-                      <input class="uvc-seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek video">
-                      <button class="uvc-btn uvc-mute" type="button" aria-label="Mute">
-                        <svg class="uvc-icon-vol" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Zm4.5 3.5a5 5 0 0 1 0 7m2.8-9.8a9 9 0 0 1 0 12.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        <svg class="uvc-icon-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Zm10 4-6 6m0-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                      </button>
-                      <button class="uvc-btn uvc-fullscreen" type="button" aria-label="Fullscreen">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
-                      </button>
-                    </div>
-                  </div>
-                </div>`;
-            }
+          if (ProjectCards.isVideoPath(src)) {
             return `<div class="screenshots-video-slide">
-                ${videosHTML}
+                <video class="screenshots-video" src="${src}" controls playsinline preload="metadata" aria-label="${project.title} screen recording"></video>
                 <button class="video-play-overlay" type="button" aria-label="Play ${project.title} screen recording">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="8,5 19,12 8,19" /></svg>
                 </button>
@@ -240,36 +203,26 @@ class ProjectCards {
   }
 
   static isVideoMedia(src) {
-    if (Array.isArray(src)) {
-      return src.some((item) => ProjectCards.isVideoPath(item));
-    }
     return (
       ProjectCards.isVideoPath(src) ||
       Boolean(ProjectCards.youtubeEmbedInfo(src))
     );
   }
 
-  static resolveMediaPath(project, file) {
-    const path = /^(https?:)?\/|^assets\//.test(file)
-      ? file
-      : `${PROJECT_IMAGES_BASE}/${project.id}/${file}`;
-    return path.replace(/ /g, "%20");
-  }
-
   /**
    * Full media paths of a project, taken from data/project-images.js.
    * Files are looked up in <PROJECT_IMAGES_BASE>/<project id>/ — unless an entry
    * is already a full URL, an absolute path, or starts with "assets/".
-   * Array entries represent sequential video clips played as one slide.
    */
   static imagePaths(project) {
     const files =
       (typeof PROJECT_IMAGES !== "undefined" && PROJECT_IMAGES[project.id]) || [];
-    return files.map((file) =>
-      Array.isArray(file)
-        ? file.map((clip) => ProjectCards.resolveMediaPath(project, clip))
-        : ProjectCards.resolveMediaPath(project, file),
-    );
+    return files.map((file) => {
+      const path = /^(https?:)?\/|^assets\//.test(file)
+        ? file
+        : `${PROJECT_IMAGES_BASE}/${project.id}/${file}`;
+      return path.replace(/ /g, "%20");
+    });
   }
 
   static playBadgeHTML() {

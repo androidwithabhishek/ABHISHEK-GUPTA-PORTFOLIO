@@ -19,7 +19,6 @@ class Carousel {
       if (image.naturalWidth > image.naturalHeight)
         image.classList.add("is-landscape");
     };
-    let didDrag = false;
     slides.forEach((slide) => {
       if (slide.tagName === "IMG") {
         if (slide.complete) markOrientation(slide);
@@ -29,29 +28,21 @@ class Carousel {
           });
       }
 
-      const videos = [...slide.querySelectorAll("video")];
-      if (videos.length > 0) {
-        videos.forEach((video) => {
-          const markVideoOrientation = () => {
-            if (video.videoWidth > video.videoHeight)
-              slide.classList.add("is-landscape");
-          };
-          if (video.readyState >= 1) markVideoOrientation();
-          else
-            video.addEventListener("loadedmetadata", markVideoOrientation, {
-              once: true,
-            });
-        });
+      const video = slide.querySelector("video");
+      if (video) {
+        const markVideoOrientation = () => {
+          if (video.videoWidth > video.videoHeight)
+            slide.classList.add("is-landscape");
+        };
+        if (video.readyState >= 1) markVideoOrientation();
+        else
+          video.addEventListener("loadedmetadata", markVideoOrientation, {
+            once: true,
+          });
 
         const playBtn = slide.querySelector(".video-play-overlay");
         if (typeof VideoManager !== "undefined") {
-          VideoManager.register({
-            slide,
-            card,
-            videos,
-            playBtn,
-            wasDragged: () => didDrag,
-          });
+          VideoManager.register({ slide, card, video, playBtn });
         }
       }
 
@@ -113,16 +104,10 @@ class Carousel {
     };
 
     viewport.addEventListener("pointerdown", (e) => {
-      didDrag = false;
       if (e.pointerType === "mouse" && e.button !== 0) return;
       const video = e.target.closest("video");
       if (video && e.clientY >= video.getBoundingClientRect().bottom - 56) return;
-      if (
-        e.target.closest(
-          ".video-play-overlay, .unified-video-controls, iframe",
-        )
-      )
-        return;
+      if (e.target.closest(".video-play-overlay, iframe")) return;
       isDragging = true;
       isHorizontal = false;
       activePointer = e.pointerId;
@@ -144,7 +129,6 @@ class Carousel {
           return;
         } // vertical scroll
         isHorizontal = true;
-        didDrag = true;
         viewport.setPointerCapture(e.pointerId);
       }
 
@@ -159,9 +143,6 @@ class Carousel {
       if (!isDragging || e.pointerId !== activePointer) return;
       isDragging = false;
       if (!isHorizontal) return;
-      setTimeout(() => {
-        didDrag = false;
-      }, 0);
 
       const distanceNeeded = Math.min(60, viewport.clientWidth * 0.2);
       const isQuickFlick = Date.now() - startTime < 300 && Math.abs(dragX) > 30;
