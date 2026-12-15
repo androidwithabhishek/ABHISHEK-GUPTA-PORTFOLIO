@@ -685,6 +685,7 @@ p { margin: 0; }
 }
 .project-card__top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -1177,14 +1178,14 @@ html.light .card-no-image a { color: var(--accent-dark); }
 }
 
 /* =========================================================
-   TITLE INLINE BADGES (GitHub/YouTube at end of title row)
+   TITLE INLINE BADGES (Google Play/GitHub/YouTube at end of title row)
    ========================================================= */
 .project-card__title-badges {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  flex-shrink: 0;
-  margin-left: auto;
+  max-width: 100%;
 }
 .card-badge--inline {
   padding: 5px 10px;

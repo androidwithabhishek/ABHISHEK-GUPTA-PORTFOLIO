@@ -4,7 +4,7 @@ const PROJECTS = [
   {
     id: "dev-control",
     title: "Dev Control",
-    status: "Published",
+    status: "",
     description:
       "An Android developer utility for managing and controlling developer-focused device settings, built for a clean and practical workflow.",
     features: [
@@ -21,7 +21,8 @@ const PROJECTS = [
     },
     fallbackLink:
       "https://play.google.com/store/apps/details?id=com.devcontrol.android&hl=en_IN",
-    showPlayBadge: true,
+    showPlayBadge: true
+    ,
   },
 
   {
@@ -48,18 +49,25 @@ const PROJECTS = [
   {
     id: "fruit-game",
     title: "Fruit Cutter Game",
-    status: "Currently in 14 days testing",
-    description: "One or two sentences about the app.",
-    features: ["Built with Kotlin & Jetpack Compose", "Another point"],
+    status: "",
+    description:
+      "A fruit-cutting game playable with traditional touch controls or immersive AR gameplay using real-time hand gestures.",
+    features: [
+      "Play using traditional touch controls",
+      "Slice fruits using real-time hand gestures in AR mode",
+      "Track hand movements using Google MediaPipe",
+      "Challenge yourself with increasing speed and bombs",
+      "Save and track your highest scores locally",
+    ],
     mediaHeight: 400, // screenshot box height in px (default 580); wide screenshots look best shorter
-    links: { playStore: null, youtube: null },
+    links: {
+      playStore:
+        "https://play.google.com/store/apps/details?id=gupta.abhishek.googlemediapipe",
+      youtube: "https://youtu.be/xSQG292tops",
+    },
     fallbackLink: "https://github.com/androidwithabhishek",
     showPlayBadge: true,
   },
-
-
-
-
 
   {
     id: "image-search-app",
@@ -88,13 +96,11 @@ const PROJECTS = [
     title: "Weather App",
     status: "Available on GitHub",
     description:
-      "An offline-first Android weather app built with Kotlin and Jetpack Compose, featuring real-time weather updates and cloud-synced user profiles.",
+      "Weather forecasts with real-time updates, city suggestions, and cloud-synced profiles. Built with Kotlin and Jetpack Compose.",
     features: [
       "Search cities with live autocomplete suggestions",
       "View real-time weather conditions and hourly forecasts",
       "Check Air Quality Index (AQI) for searched cities",
-      "Explore interactive temperature forecast charts",
-      "Access previously searched weather data offline",
       "Save favorite cities for quick access",
       "Sign up and log in using email or Google Sign-In",
       "Manage user profiles with cloud-synced profile pictures",
@@ -107,8 +113,4 @@ const PROJECTS = [
     fallbackLink: "https://github.com/androidwithabhishek/Weather-App",
     showPlayBadge: false,
   },
-
-  
-
-  
 ];

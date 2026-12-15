@@ -124,20 +124,19 @@ class ProjectCards {
       ? `<span class="project-card__status">${project.status}</span>`
       : "";
 
-    // --- Badge links (Play Store only at bottom) ---
-    let badgesHTML = "";
-    if (project.links.playStore) {
-      badgesHTML += `<a href="${project.links.playStore}" target="_blank" rel="noopener" class="card-badge card-badge--play">${PLAY_SVG}<span>Google Play</span></a>`;
-    }
-
-    // --- Inline badge links at end of title row (GitHub & YouTube with icon + name) ---
-    let titleBadgesHTML = "";
-    if (project.links.github) {
-      titleBadgesHTML += `<a href="${project.links.github}" target="_blank" rel="noopener" class="card-badge card-badge--github card-badge--inline">${GITHUB_SVG}<span>GitHub</span></a>`;
-    }
-    if (project.links.youtube) {
-      titleBadgesHTML += `<a href="${project.links.youtube}" target="_blank" rel="noopener" class="card-badge card-badge--youtube card-badge--inline">${YOUTUBE_SVG}<span>Demo Video</span></a>`;
-    }
+    // --- Inline badge links at end of title row (Google Play, GitHub & YouTube with icon + name) ---
+    const titleBadgeDefs = [
+      { key: "playStore", cls: "card-badge--play", icon: PLAY_SVG, label: "Google Play" },
+      { key: "github", cls: "card-badge--github", icon: GITHUB_SVG, label: "GitHub" },
+      { key: "youtube", cls: "card-badge--youtube", icon: YOUTUBE_SVG, label: "Demo Video" },
+    ];
+    const titleBadgesHTML = titleBadgeDefs
+      .filter(({ key }) => project.links?.[key])
+      .map(
+        ({ key, cls, icon, label }) =>
+          `<a href="${project.links[key]}" target="_blank" rel="noopener" class="card-badge ${cls} card-badge--inline">${icon}<span>${label}</span></a>`,
+      )
+      .join("");
 
     card.innerHTML = `
             ${mediaHTML}
@@ -151,7 +150,6 @@ class ProjectCards {
                 </div>
                 <p class="project-card__desc">${project.description}</p>
                 <ul class="project-card__features">${featuresHTML}</ul>
-                ${badgesHTML ? `<div class="card-badges card-badges--project-links">${badgesHTML}</div>` : ""}
             </div>
         `;
 
