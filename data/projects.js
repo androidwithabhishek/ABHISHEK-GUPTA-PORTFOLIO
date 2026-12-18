@@ -21,8 +21,7 @@ const PROJECTS = [
     },
     fallbackLink:
       "https://play.google.com/store/apps/details?id=com.devcontrol.android&hl=en_IN",
-    showPlayBadge: true
-    ,
+    showPlayBadge: true,
   },
 
   {
@@ -111,6 +110,27 @@ const PROJECTS = [
       youtube: "https://youtube.com/shorts/vE7cZl4yLxQ",
     },
     fallbackLink: "https://github.com/androidwithabhishek/Weather-App",
+    showPlayBadge: false,
+  },
+
+  {
+    id: "trovix-app",
+    title: "Trovix",
+    status: "",
+    description:
+      "An Android game discovery and search app for exploring trending and popular titles, checking ratings and details, and saving favorites.",
+    features: [
+      "Built with Kotlin Multiplatform for Android, iOS, Desktop, and Web",
+      "Discover top-rated and trending games",
+      "Search games by name using the RAWG API",
+      "Explore game details, ratings, genres, and platforms",
+      "Save and manage favourite games locally",
+    ],
+    links: {
+      playStore: null,
+      youtube: "https://youtube.com/shorts/3RTFjRmtd3I",
+    },
+    fallbackLink: "https://youtube.com/shorts/3RTFjRmtd3I",
     showPlayBadge: false,
   },
 ];

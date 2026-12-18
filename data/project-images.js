@@ -44,4 +44,13 @@ const PROJECT_IMAGES = {
     "wa7.png",
     "assets/videos/weather_app_screen_recording/ABHISHEK GUPTA WEATHER APP .mp4",
   ],
+
+  "trovix-app": [
+    "t1.png",
+    "t2.png",
+    "t3.png",
+    "t4.png",
+    "t5.png",
+    "assets/videos/trovix_app_screen_recording/trovix_app_screen_recording.mp4",
+  ],
 };
